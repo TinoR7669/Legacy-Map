@@ -1,0 +1,304 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Legacy Map</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"><style>
+/* Layout: guided form on the left, the living Legacy Map document on the right; a slim brand bar on top. Navy and brass, Quadrant Labs type. */
+:root{
+  --bg:#F5F4EF; --surface:#FFFFFF; --sunk:#F2F0E9; --ink:#121C26; --muted:#5B6570; --faint:#8B939A; --line:#E3E0D6;
+  --brass:#9A6A14; --brass-soft:#F5ECD9; --brass-ink:#FFFFFF; --navy:#0F1A24; --on-navy:#F2F4F1; --on-navy-muted:#A9B4B0; --navy-line:#25384A;
+  --good:#1C7A58; --good-soft:#E1F1E8; --warn:#A3401F; --warn-soft:#FBE6DE;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif; --body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --shadow:0 1px 2px rgba(18,28,38,.04),0 8px 24px rgba(18,28,38,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1217; --surface:#131B22; --sunk:#0F161C; --ink:#ECEFEA; --muted:#A0A9A3; --faint:#7C8680; --line:#26323B;
+  --brass:#E0B25C; --brass-soft:#2E2412; --brass-ink:#1A1206; --navy:#081017; --good:#4CC497; --good-soft:#143327; --warn:#F08A6A; --warn-soft:#3A1C14;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1217; --surface:#131B22; --sunk:#0F161C; --ink:#ECEFEA; --muted:#A0A9A3; --faint:#7C8680; --line:#26323B;
+  --brass:#E0B25C; --brass-soft:#2E2412; --brass-ink:#1A1206; --navy:#081017; --good:#4CC497; --good-soft:#143327; --warn:#F08A6A; --warn-soft:#3A1C14;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;margin:0;padding-inline:16px;padding-block:0 56px;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;margin-inline:-16px;padding-inline:16px;background:rgba(15,26,36,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--navy-line)}
+.top nav{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:17px;color:var(--on-navy);text-decoration:none}
+.mk{width:22px;height:22px;border-radius:6px;border:2px solid #E0B25C;position:relative}
+.mk::after{content:'';position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:2px;background:#E0B25C}
+.privacy{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--on-navy-muted)}
+.privacy svg{flex:none}
+@media (max-width:560px){.privacy span{display:none}}
+.wrap{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:24px;padding-top:28px}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(28px,4.4vw,40px);line-height:1.05}
+.intro p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.tag{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);background:var(--brass-soft);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.never{display:flex;gap:12px;align-items:flex-start;background:var(--warn-soft);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.never svg{flex:none;margin-top:2px;color:var(--warn)}
+.never b{color:var(--warn)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow);min-width:0}
+.card-h{display:flex;align-items:center;gap:12px}
+.num{width:28px;height:28px;border-radius:8px;background:var(--brass-soft);color:var(--brass);font:600 13px var(--mono);display:grid;place-items:center;flex:none}
+.card-h h2{font-size:19px}
+.card-h p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:460px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:500;color:var(--muted);min-width:0}
+input,select,textarea{font:400 15px var(--body);color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:76px;line-height:1.5}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.bad{border-color:var(--warn)!important;background:var(--warn-soft)!important}
+.flag{font-size:12.5px;color:var(--warn);font-weight:500}
+.asset{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.asset-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.asset-h b{font-family:var(--display);font-size:15px}
+.link{background:none;border:0;color:var(--muted);font:500 13px var(--body);cursor:pointer;padding:4px 6px;border-radius:6px}
+.link:hover{color:var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 14.5px var(--body);padding:11px 18px;border-radius:10px;border:1px solid var(--brass);background:var(--brass);color:var(--brass-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brass)}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.hint{font-size:12.5px;color:var(--faint);margin:0}
+/* map */
+.sticky{position:sticky;top:84px}
+@media (max-width:920px){.sticky{position:static}}
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:64px;height:64px;flex:none}
+.score b{font-family:var(--display);font-size:20px;display:block}
+.score span{color:var(--muted);font-size:13.5px}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;margin-top:2px;display:grid;place-items:center;font:700 11px var(--body)}
+.dot.ok{background:var(--good-soft);color:var(--good)} .dot.no{background:var(--sunk);border:1px solid var(--line);color:var(--faint)}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;font-size:14px;max-height:520px;overflow:auto}
+.doc h3{font-size:22px;margin-bottom:4px}
+.doc .meta{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.doc h4{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin:18px 0 8px}
+.doc p{margin:4px 0}
+.tw{overflow-x:auto}
+.doc table{width:100%;border-collapse:collapse;font-size:13px}
+.doc th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px 6px 0}
+.doc td{border-bottom:1px dashed var(--line);padding:6px 8px 6px 0;vertical-align:top}
+.empty{color:var(--faint);font-style:italic}
+.status{font-size:13px;color:var(--muted);margin:0;min-height:1.2em}
+footer{max-width:1200px;margin:32px auto 0;font-size:12.5px;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style>body{font:15px/1.55 Georgia,serif;color:#121C26;max-width:760px;margin:40px auto;padding:0 20px}h3{font:700 30px Arial,sans-serif;margin:0}h4{font:600 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9A6A14;margin:26px 0 8px;border-bottom:1px solid #E3E0D6;padding-bottom:6px}.meta{color:#5B6570;font:13px Arial,sans-serif}table{width:100%;border-collapse:collapse;font:13px Arial,sans-serif}th{text-align:left;border-bottom:1px solid #999;padding:6px}td{border-bottom:1px solid #ddd;padding:6px;vertical-align:top}.empty{color:#8B939A;font-style:italic}footer{margin-top:36px;font:12px Arial,sans-serif;color:#8B939A}</style></head><body>
+
+
+
+<div class="top"><nav aria-label="Main">
+  <a class="logo" href="index.html"><span class="mk" aria-hidden="true"></span>Legacy Map</a>
+  <span class="privacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0B25C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Nothing you type is stored or sent</span></span>
+</nav></div>
+
+<div class="wrap" id="top">
+  <div class="intro">
+    <div>
+      <h1>Make sure your crypto reaches your family.</h1>
+      <p>Map what you own, where it lives, and who to call, so the people you trust can find it if something happens to you. Takes about 15 minutes.</p>
+    </div>
+    <span class="tag">Sample plan loaded</span>
+  </div>
+
+  <div class="never" role="note">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17.5v.5"/></svg>
+    <span><b>Never enter seed phrases, private keys, passwords or PINs.</b> Legacy Map records where things are and who to contact, never the secrets themselves. If something looks like a secret, we flag it and leave it out of your map.</span>
+  </div>
+
+  <div class="grid">
+    <form class="col" id="form" autocomplete="off">
+      <section class="card" aria-labelledby="s1">
+        <div class="card-h"><span class="num">1</span><div><h2 id="s1">About you</h2><p>Who this plan belongs to and who carries it out.</p></div></div>
+        <div class="row">
+          <label for="owner">Your full name<input id="owner" value="Alex Morgan"></label>
+          <label for="review">Review this plan again by<input id="review" type="date" value="2027-12-01"></label>
+        </div>
+        <div class="row">
+          <label for="exec">Person carrying out your wishes<input id="exec" value="Jordan Morgan"></label>
+          <label for="execRel">Their relationship to you<input id="execRel" value="Sibling, executor of my will"></label>
+        </div>
+        <div class="row">
+          <label for="pro">Attorney or advisor<input id="pro" value="Sam Lee, estate attorney"></label>
+          <label for="proFirm">Firm and how to reach them<input id="proFirm" value="Lee &amp; Park Law, (801) 555-0142"></label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="s2">
+        <div class="card-h"><span class="num">2</span><div><h2 id="s2">What you own and where it lives</h2><p>One entry per account or wallet. Locations only, never the keys.</p></div></div>
+        <div id="assets" style="display:flex;flex-direction:column;gap:12px"></div>
+        <div class="btns"><button class="btn ghost" type="button" id="add">Add an account or wallet</button></div>
+      </section>
+
+      <section class="card" aria-labelledby="s3">
+        <div class="card-h"><span class="num">3</span><div><h2 id="s3">Instructions for your family</h2><p>What to do first, and who can help.</p></div></div>
+        <label for="first">First steps<textarea id="first">1. Don't move or sell anything in the first two weeks.
+2. Call Sam Lee before contacting any exchange.
+3. Never share recovery information with anyone who contacts you first.</textarea></label>
+        <label for="contacts">People who can help<textarea id="contacts">Jordan Morgan (executor), Sam Lee (attorney), Priya Shah (financial advisor, Summit Advisors)</textarea></label>
+        <label for="recovery">Where the separate recovery information is kept (location only)<input id="recovery" value="Sealed envelope in the fireproof safe at home; second copy with Sam Lee"></label>
+        <label for="notes">Anything else they should know<textarea id="notes">The hardware wallet is the gray device in the desk drawer. The exchange account is in my name only.</textarea></label>
+      </section>
+    </form>
+
+    <div class="col sticky">
+      <section class="card" aria-labelledby="mapH">
+        <div class="score">
+          <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="var(--line)" stroke-width="7"/><circle id="arc" cx="32" cy="32" r="27" fill="none" stroke="var(--brass)" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6" transform="rotate(-90 32 32)"/></svg>
+          <div><b id="scoreT">0% complete</b><span id="scoreS">Fill in the steps to finish your map.</span></div>
+        </div>
+        <ul class="checks" id="checks"></ul>
+        <h2 id="mapH" style="font-size:17px">Your Legacy Map</h2>
+        <div class="doc" id="doc" aria-live="polite"></div>
+        <div class="btns">
+          <button class="btn" type="button" id="dl">Download my map</button>
+          <button class="btn ghost" type="button" id="copy">Copy as text</button>
+        </div>
+        <p class="status" id="status"></p>
+        <p class="hint">Print it or save it somewhere your executor can find it, like with your will. Update it whenever you open or close an account.</p>
+      </section>
+    </div>
+  </div>
+  <footer>Legacy Map by Quadrant Labs. An organizing tool, not legal advice. Talk to an estate attorney about making your plan legally effective. Contact: tinoroumpos@gmail.com</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES = ['Bitcoin','Ethereum','Stablecoins (USDC, USDT)','Solana','Other crypto'];
+const HELD = ['Exchange account','Hardware wallet','Mobile or software wallet','Custodian or trust company','Other'];
+let assets = [
+  { type:'Bitcoin', held:'Hardware wallet', provider:'Ledger device', value:'About 0.8 BTC', where:'Gray device in the desk drawer; recovery info in the home safe', who:'Jordan Morgan' },
+  { type:'Ethereum', held:'Exchange account', provider:'Coinbase', value:'About $12,000', where:'Account in my name; login reset through my email', who:'Jordan Morgan, Sam Lee' }
+];
+let nextId = 0; assets.forEach(a => a.id = nextId++);
+
+function looksSecret(s){
+  if (!s) return false;
+  const t = s.trim();
+  const words = t.toLowerCase().split(/\s+/);
+  if (words.length >= 12 && words.filter(w => /^[a-z]{3,8}$/.test(w)).length >= 12 && words.length <= 25) return true;
+  if (/\b(xprv|xpub|zprv|yprv)[1-9A-HJ-NP-Za-km-z]{20,}/.test(t)) return true;
+  if (/\b(?:0x)?[0-9a-fA-F]{40,}\b/.test(t)) return true;
+  if (/\b[1-9A-HJ-NP-Za-km-z]{30,}\b/.test(t) && /\d/.test(t)) return true;
+  if (/\b(password|passcode|pin|seed phrase|seed|private key|recovery phrase|mnemonic)\s*[:=]\s*\S/i.test(t)) return true;
+  return false;
+}
+function assetEl(a, i){
+  const box = document.createElement('div'); box.className = 'asset'; box.dataset.id = a.id;
+  const opt = (list, v) => list.map(x => '<option' + (x === v ? ' selected' : '') + '>' + esc(x) + '</option>').join('');
+  box.innerHTML =
+    '<div class="asset-h"><b>Account ' + (i + 1) + '</b><button class="link" type="button" data-rm>Remove</button></div>' +
+    '<div class="row"><label>What it holds<select data-k="type">' + opt(TYPES, a.type) + '</select></label>' +
+    '<label>Where it\'s held<select data-k="held">' + opt(HELD, a.held) + '</select></label></div>' +
+    '<div class="row"><label>Provider or device<input data-k="provider" value="' + esc(a.provider) + '" placeholder="e.g. Coinbase, Ledger"></label>' +
+    '<label>Approximate amount (optional)<input data-k="value" value="' + esc(a.value) + '" placeholder="e.g. 0.5 BTC"></label></div>' +
+    '<label>Where to find access information (location only)<input data-k="where" value="' + esc(a.where) + '" placeholder="e.g. Envelope in home safe"></label>' +
+    '<label>Who knows this account exists<input data-k="who" value="' + esc(a.who) + '" placeholder="e.g. My executor"></label>';
+  return box;
+}
+function renderAssets(){
+  const wrap = $('assets'); wrap.replaceChildren();
+  assets.forEach((a, i) => wrap.append(assetEl(a, i)));
+  if (!assets.length){ const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'No accounts yet. Add your first one.'; wrap.append(p); }
+}
+$('assets').addEventListener('input', e => {
+  const box = e.target.closest('.asset'); const k = e.target.dataset.k; if (!box || !k) return;
+  const a = assets.find(x => x.id == box.dataset.id); a[k] = e.target.value; update();
+});
+$('assets').addEventListener('click', e => {
+  if (!e.target.matches('[data-rm]')) return;
+  const id = e.target.closest('.asset').dataset.id; assets = assets.filter(a => a.id != id); renderAssets(); update();
+});
+$('add').addEventListener('click', () => { assets.push({ id: nextId++, type:'Bitcoin', held:'Exchange account', provider:'', value:'', where:'', who:'' }); renderAssets(); update(); const last = $('assets').lastElementChild?.querySelector('input'); last?.focus(); });
+
+const F = ['owner','review','exec','execRel','pro','proFirm','first','contacts','recovery','notes'];
+function clean(v){ return looksSecret(v) ? null : v.trim(); }
+function collect(){
+  const d = {}; let flagged = 0;
+  document.querySelectorAll('.flag').forEach(n => n.remove());
+  document.querySelectorAll('.bad').forEach(n => n.classList.remove('bad'));
+  const mark = el => { el.classList.add('bad'); const f = document.createElement('span'); f.className = 'flag'; f.textContent = 'This looks like a secret, so it is left out of your map. Record only where it is kept.'; el.after(f); flagged++; };
+  for (const k of F){ const el = $(k); const v = clean(el.value); if (v === null){ mark(el); d[k] = ''; } else d[k] = v; }
+  d.assets = assets.map(a => { const o = {}; for (const k of ['type','held','provider','value','where','who']){ const v = clean(a[k] || ''); if (v === null){ const el = document.querySelector('.asset[data-id="' + a.id + '"] [data-k="' + k + '"]'); if (el) mark(el); o[k] = ''; } else o[k] = v; } return o; });
+  d.flagged = flagged; return d;
+}
+function checks(d){
+  return [
+    ['Your name is on the plan', !!d.owner],
+    ['You named someone to carry it out', !!d.exec],
+    ['You listed at least one account or wallet', d.assets.length > 0],
+    ['Every account says where access info is kept', d.assets.length > 0 && d.assets.every(a => a.where)],
+    ['Every account says who knows about it', d.assets.length > 0 && d.assets.every(a => a.who)],
+    ['You noted where recovery information is kept', !!d.recovery],
+    ['You wrote first steps for your family', !!d.first],
+    ['You set a date to review the plan', !!d.review]
+  ];
+}
+const fmtDate = s => { if (!s) return ''; const [y,m,dd] = s.split('-').map(Number); return ['January','February','March','April','May','June','July','August','September','October','November','December'][m-1] + ' ' + dd + ', ' + y; };
+const today = () => { const n = new Date(); return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); };
+const show = (v, fallback) => v ? esc(v) : '<span class="empty">' + fallback + '</span>';
+function docHTML(d){
+  const rows = d.assets.map((a, i) => '<tr><td>' + (i+1) + '</td><td>' + show(a.type,'—') + (a.value ? '<br><span style="color:var(--muted)">' + esc(a.value) + '</span>' : '') + '</td><td>' + show(a.held,'—') + (a.provider ? '<br>' + esc(a.provider) : '') + '</td><td>' + show(a.where,'Not filled in') + '</td><td>' + show(a.who,'Not filled in') + '</td></tr>').join('');
+  return '<h3>Legacy Map</h3><p class="meta">Prepared for ' + show(d.owner,'[your name]') + ' · Updated ' + esc(fmtDate(today())) + (d.review ? ' · Review by ' + esc(fmtDate(d.review)) : '') + '</p>' +
+    '<h4>Who to contact</h4><p><b>Carrying out my wishes:</b> ' + show(d.exec,'Not filled in') + (d.execRel ? ' (' + esc(d.execRel) + ')' : '') + '</p>' +
+    '<p><b>Attorney or advisor:</b> ' + show(d.pro,'Not filled in') + (d.proFirm ? ', ' + esc(d.proFirm) : '') + '</p>' +
+    (d.contacts ? '<p><b>Others who can help:</b> ' + esc(d.contacts) + '</p>' : '') +
+    '<h4>Accounts and wallets</h4>' + (d.assets.length ? '<div class="tw"><table><thead><tr><th>#</th><th>Holds</th><th>Held at</th><th>Access info is kept</th><th>Who knows</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="empty">No accounts listed yet.</p>') +
+    '<h4>Recovery information</h4><p>' + show(d.recovery,'Location not filled in') + '</p>' +
+    '<h4>First steps</h4><p style="white-space:pre-line">' + show(d.first,'Not filled in') + '</p>' +
+    (d.notes ? '<h4>Other notes</h4><p style="white-space:pre-line">' + esc(d.notes) + '</p>' : '') +
+    '<h4>Important</h4><p>This map does not contain passwords, PINs, seed phrases or private keys. Never give recovery information to anyone who contacts you first, even if they claim to be from an exchange or support team.</p>';
+}
+let current = null;
+function update(){
+  const d = collect(); current = d;
+  const c = checks(d), done = c.filter(x => x[1]).length, pct = Math.round(done / c.length * 100);
+  $('arc').setAttribute('stroke-dashoffset', String(169.6 * (1 - pct/100)));
+  $('scoreT').textContent = pct + '% complete';
+  $('scoreS').textContent = pct === 100 ? 'Your map is ready to save and share with your executor.' : (c.length - done) + ' item' + (c.length - done === 1 ? '' : 's') + ' left to finish.';
+  const ul = $('checks'); ul.replaceChildren();
+  for (const [label, ok] of c){ const li = document.createElement('li'); const dot = document.createElement('span'); dot.className = 'dot ' + (ok ? 'ok' : 'no'); dot.textContent = ok ? '✓' : ''; dot.setAttribute('aria-hidden','true'); const t = document.createElement('span'); t.textContent = label + (ok ? '' : ' (to do)'); li.append(dot, t); ul.append(li); }
+  $('doc').innerHTML = docHTML(d);
+  $('status').textContent = d.flagged ? d.flagged + ' field' + (d.flagged === 1 ? '' : 's') + ' looked like a secret and will be left out.' : '';
+}
+$('form').addEventListener('input', update); $('form').addEventListener('submit', e => e.preventDefault());
+renderAssets(); update();
+
+function fileHTML(d){
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legacy Map' + (d.owner ? ' - ' + esc(d.owner) : '') + '</title></head><body>' + docHTML(d).replace(/var\(--muted\)/g,'#5B6570') + '<footer>Made with Legacy Map by Quadrant Labs. An organizing tool, not legal advice.</footer></body></html>';
+}
+function fileText(d){
+  const L = []; L.push('LEGACY MAP', 'Prepared for: ' + (d.owner || '[your name]'), 'Updated: ' + fmtDate(today()) + (d.review ? '  |  Review by: ' + fmtDate(d.review) : ''), '');
+  L.push('WHO TO CONTACT', 'Carrying out my wishes: ' + (d.exec || '-') + (d.execRel ? ' (' + d.execRel + ')' : ''), 'Attorney or advisor: ' + (d.pro || '-') + (d.proFirm ? ', ' + d.proFirm : ''));
+  if (d.contacts) L.push('Others who can help: ' + d.contacts);
+  L.push('', 'ACCOUNTS AND WALLETS');
+  d.assets.forEach((a, i) => L.push((i+1) + '. ' + (a.type || '-') + (a.value ? ' (' + a.value + ')' : '') + ' at ' + (a.held || '-') + (a.provider ? ', ' + a.provider : ''), '   Access info is kept: ' + (a.where || '-'), '   Who knows: ' + (a.who || '-')));
+  L.push('', 'RECOVERY INFORMATION', d.recovery || '-', '', 'FIRST STEPS', d.first || '-');
+  if (d.notes) L.push('', 'OTHER NOTES', d.notes);
+  L.push('', 'This map contains no passwords, PINs, seed phrases or private keys.');
+  return L.join('\n');
+}
+let downloads = null;
+(async () => { try { downloads = window.claude ? await window.claude.use('downloads') : null; } catch { downloads = null; } })();
+$('dl').addEventListener('click', async () => {
+  const d = current || collect(); const name = 'Legacy-Map' + (d.owner ? '-' + d.owner.replace(/[^A-Za-z0-9]+/g,'-') : '') + '.html'; const data = fileHTML(d);
+  const st = $('status');
+  if (downloads){
+    try { await downloads.save({ filename: name, data }); st.textContent = 'Saved. Keep it with your will or give a copy to your executor.'; }
+    catch (e) { st.textContent = e.code === 'declined' ? 'Download canceled.' : e.code === 'rate_limited' ? 'A download is already waiting for your answer.' : 'Download isn\'t available here. Use Copy as text instead.'; }
+    return;
+  }
+  if (window.claude){ st.textContent = 'Download isn\'t available here. Use Copy as text instead.'; return; }
+  const url = URL.createObjectURL(new Blob([data], { type:'text/html' })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  st.textContent = 'Downloaded. Open the file to print it or save it as a PDF.';
+});
+$('copy').addEventListener('click', async e => {
+  const t = fileText(current || collect()), b = e.currentTarget;
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
+  catch { const r = document.createRange(); r.selectNodeContents($('doc')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Ctrl+C'; }
+  setTimeout(() => b.textContent = 'Copy as text', 2200);
+});
+</script>
+</body></html>
