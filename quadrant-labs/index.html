@@ -223,20 +223,15 @@ input[type=range]{width:100%;accent-color:var(--blue);height:32px}
 .secu .eyebrow{color:color-mix(in srgb,var(--blue) 60%,var(--bg))}
 .secu .sec-p{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin-top:40px}
-.flip{perspective:900px;height:190px;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
-.flip .fi{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
-.flip[aria-pressed=true] .fi,.flip:hover .fi{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:16px;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.front{border:1px solid color-mix(in srgb,var(--bg) 18%,var(--ink))}
-.front h3{font-size:18px;display:flex;gap:10px}
-.front h3::before{content:"✓";color:var(--green)}
-.front span{font-size:13px;opacity:.7}
-.back{background:var(--blue);color:#fff;transform:rotateY(180deg);font-size:15px;justify-content:center}
+.sitem{border:1px solid color-mix(in srgb,var(--bg) 18%,var(--ink));border-radius:16px;padding:22px;background:color-mix(in srgb,var(--bg) 4%,var(--ink))}
+.sitem h3{font-size:18px;display:flex;gap:10px;align-items:flex-start}
+.sitem h3::before{content:"✓";color:var(--green);flex:none}
+.sitem p{margin-top:10px;font-size:15px;line-height:1.55;color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
 </style>
 <section class="band secu" id="security"><div class="in">
   <p class="eyebrow">Security</p>
   <h2 class="sec-h reveal">Your clients' information stays yours</h2>
-  <p class="sec-p">Law, wealth and accounting firms run on trust. Tap or hover each card to see how we handle it.</p>
+  <p class="sec-p">Law, wealth and accounting firms run on trust. These rules are part of every project.</p>
   <div class="sgrid reveal" id="sg"></div>
 </div></section>
 
@@ -330,8 +325,7 @@ for(const b of document.querySelectorAll('.step'))b.addEventListener('click',()=
 pickStep(0);
 
 const sec=[['Confidentiality first','We sign a confidentiality agreement before we see any of your systems or data.'],['Built in your accounts','Every tool lives in your own Microsoft 365 or Google Workspace. Nothing moves to ours.'],['Business AI only','We only use business AI plans whose terms say your data isn’t used to train their models.'],['People stay in charge','Every client-facing message is a draft. A person at your firm approves it before it’s sent.'],['Everything handed back','When we finish, all passwords, settings and access go back to you.']];
-$('sg').innerHTML=sec.map(([t,d])=>`<button class="flip" type="button" aria-pressed="false"><span class="fi"><span class="face front"><h3>${t}</h3><span>Tap to see how</span></span><span class="face back">${d}</span></span></button>`).join('');
-for(const b of document.querySelectorAll('.flip'))b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+$('sg').innerHTML=sec.map(([t,d])=>`<article class="sitem tilt"><span class="glare"></span><h3>${t}</h3><p>${d}</p></article>`).join('');
 
 /* 3D tilt cards */
 if(fine&&!reduce)for(const c of document.querySelectorAll('.tilt')){
