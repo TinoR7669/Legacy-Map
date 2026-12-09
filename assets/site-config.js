@@ -42,5 +42,24 @@ window.QL_CONFIG = {
     // Stripe customer portal: where clients update cards or cancel.
     // Stripe Dashboard > Settings > Billing > Customer portal > copy link.
     portal: ""
+  },
+
+  /*
+    LEGACY MAP: BRANDED VERSIONS FOR FIRMS
+    Each firm that subscribes gets its own link:
+      legacy-map/map.html?firm=KEY
+    The map then shows the firm's name and colour, fills in the firm as the
+    family's advisor, and puts the firm on the downloaded map.
+    Copy the "demo" entry, change the key and details, and send the firm its link.
+    accent must be a colour like "#1d4ed8". logo is optional: a full https:// image URL.
+  */
+  firms: {
+    demo: {
+      name: "Summit Advisors",
+      contact: "Priya Shah, financial advisor",
+      phone: "(801) 555-0199",
+      accent: "#1d4ed8",
+      logo: ""
+    }
   }
 };

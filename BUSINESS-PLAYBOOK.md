@@ -143,8 +143,18 @@ Right now the form opens the visitor's email app with the message ready to send 
 
 ---
 
-## 7. What to build next (in order of payoff)
-1. **Branded Legacy Map for firms.** The $79/month plan promises the firm's name and logo. Next step: a `?firm=` link (e.g. `legacy-map/map.html?firm=summit`) that shows the firm's name and logo, driven by a small list in the config file. No server needed.
+## 7. Onboarding a Legacy Map firm (branded version)
+1. Open `assets/site-config.js` and copy the `demo` entry under `firms`.
+2. Change the key to a short, lowercase name (e.g. `summit`) and fill in the firm's name, the advisor's name, the phone number and the brand color.
+3. Commit and push. Send the firm its link: `https://YOUR-SITE/legacy-map/map.html?firm=summit`.
+4. Their clients see "provided by" the firm, with the firm already filled in as their advisor, and the firm's name on the downloaded map.
+
+**Sales tip:** open `legacy-map/map.html?firm=demo` on a call to show prospects exactly what their clients will see.
+
+---
+
+## 8. What to build next (in order of payoff)
+1. ~~Branded Legacy Map for firms~~ **Done.** See "Onboarding a Legacy Map firm" below.
 2. **Client review reminders** for Legacy Map Advisor: an annual email reminder. This needs a small backend or a tool like Zapier with Stripe subscriber data.
 3. **Case study page** after your first client: hours saved, before and after, a quote.
 4. **Security one-pager PDF** for compliance officers at wealth firms.

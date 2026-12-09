@@ -105,7 +105,7 @@ footer{max-width:1200px;margin:32px auto 0;font-size:12.5px;color:var(--faint)}
       <h1>Make sure your crypto reaches your family.</h1>
       <p>Map what you own, where it lives, and who to call, so the people you trust can find it if something happens to you. Takes about 15 minutes.</p>
     </div>
-    <span class="tag">Sample plan loaded</span>
+    <span class="tag" id="tag">Sample plan loaded</span>
   </div>
 
   <div class="never" role="note">
@@ -252,7 +252,7 @@ const today = () => { const n = new Date(); return n.getFullYear() + '-' + Strin
 const show = (v, fallback) => v ? esc(v) : '<span class="empty">' + fallback + '</span>';
 function docHTML(d){
   const rows = d.assets.map((a, i) => '<tr><td>' + (i+1) + '</td><td>' + show(a.type,'—') + (a.value ? '<br><span style="color:var(--muted)">' + esc(a.value) + '</span>' : '') + '</td><td>' + show(a.held,'—') + (a.provider ? '<br>' + esc(a.provider) : '') + '</td><td>' + show(a.where,'Not filled in') + '</td><td>' + show(a.who,'Not filled in') + '</td></tr>').join('');
-  return '<h3>Legacy Map</h3><p class="meta">Prepared for ' + show(d.owner,'[your name]') + ' · Updated ' + esc(fmtDate(today())) + (d.review ? ' · Review by ' + esc(fmtDate(d.review)) : '') + '</p>' +
+  return (FIRM ? '<p class="meta" style="margin:0 0 6px">' + (FIRM.logo ? '<img src="' + esc(FIRM.logo) + '" alt="" style="height:28px;vertical-align:middle;margin-right:8px">' : '') + 'Provided by <b>' + esc(FIRM.name) + '</b></p>' : '') + '<h3>Legacy Map</h3><p class="meta">Prepared for ' + show(d.owner,'[your name]') + ' · Updated ' + esc(fmtDate(today())) + (d.review ? ' · Review by ' + esc(fmtDate(d.review)) : '') + '</p>' +
     '<h4>Who to contact</h4><p><b>Carrying out my wishes:</b> ' + show(d.exec,'Not filled in') + (d.execRel ? ' (' + esc(d.execRel) + ')' : '') + '</p>' +
     '<p><b>Attorney or advisor:</b> ' + show(d.pro,'Not filled in') + (d.proFirm ? ', ' + esc(d.proFirm) : '') + '</p>' +
     (d.contacts ? '<p><b>Others who can help:</b> ' + esc(d.contacts) + '</p>' : '') +
@@ -275,11 +275,32 @@ function update(){
   $('status').textContent = d.flagged ? d.flagged + ' field' + (d.flagged === 1 ? '' : 's') + ' looked like a secret and will be left out.' : '';
 }
 $('form').addEventListener('input', update); $('form').addEventListener('submit', e => e.preventDefault());
+/* Branded version for a firm: legacy-map/map.html?firm=KEY (firms are listed in assets/site-config.js) */
+const FIRM = (() => {
+  const key = new URLSearchParams(location.search).get('firm');
+  const list = (window.QL_CONFIG && QL_CONFIG.firms) || {};
+  const f = key && Object.prototype.hasOwnProperty.call(list, key.toLowerCase()) ? list[key.toLowerCase()] : null;
+  if (!f || !f.name) return null;
+  return { name: String(f.name), contact: String(f.contact || ''), phone: String(f.phone || ''),
+           accent: /^#[0-9a-f]{6}$/i.test(f.accent || '') ? f.accent : '', logo: /^https:\/\//.test(f.logo || '') ? String(f.logo) : '' };
+})();
+if (FIRM){
+  document.title = 'Your Legacy Map · Provided by ' + FIRM.name;
+  if (FIRM.accent){ document.documentElement.style.setProperty('--brass', FIRM.accent); document.documentElement.style.setProperty('--brass-soft', FIRM.accent + '1f'); document.documentElement.style.setProperty('--brass-ink', '#fff'); }
+  const by = document.createElement('span'); by.style.cssText = 'font:500 13px var(--body);color:var(--on-navy-muted)'; by.textContent = '· provided by ' + FIRM.name;
+  document.querySelector('.top .logo').append(by);
+  $('tag').textContent = 'Provided by ' + FIRM.name;
+  if (FIRM.contact){ $('pro').value = FIRM.contact; }
+  $('proFirm').value = FIRM.name + (FIRM.phone ? ', ' + FIRM.phone : '');
+  $('first').value = $('first').value.replace('Call Sam Lee', 'Call ' + (FIRM.contact.split(',')[0] || FIRM.name));
+  document.querySelector('.pro')?.remove();
+}
+
 renderAssets(); update();
 
 const FILE_CSS = 'body{font:15px/1.55 Georgia,serif;color:#121C26;max-width:760px;margin:40px auto;padding:0 20px}h3{font:700 30px Arial,sans-serif;margin:0}h4{font:600 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9A6A14;margin:26px 0 8px;border-bottom:1px solid #E3E0D6;padding-bottom:6px}.meta{color:#5B6570;font:13px Arial,sans-serif}table{width:100%;border-collapse:collapse;font:13px Arial,sans-serif}th{text-align:left;border-bottom:1px solid #999;padding:6px}td{border-bottom:1px solid #ddd;padding:6px;vertical-align:top}.empty{color:#8B939A;font-style:italic}footer{margin-top:36px;font:12px Arial,sans-serif;color:#8B939A}';
 function fileHTML(d){
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legacy Map' + (d.owner ? ' - ' + esc(d.owner) : '') + '</title><style>' + FILE_CSS + '</style></head><body>' + docHTML(d).replace(/var\(--muted\)/g,'#5B6570') + '<footer>Made with Legacy Map by Quadrant Labs. An organizing tool, not legal advice.</footer></body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Legacy Map' + (d.owner ? ' - ' + esc(d.owner) : '') + '</title><style>' + FILE_CSS + '</style></head><body>' + docHTML(d).replace(/var\(--muted\)/g,'#5B6570') + '<footer>' + (FIRM ? 'Provided by ' + esc(FIRM.name) + (FIRM.phone ? ', ' + esc(FIRM.phone) : '') + '. ' : '') + 'Made with Legacy Map by Quadrant Labs. An organizing tool, not legal advice.</footer></body></html>';
 }
 function fileText(d){
   const L = []; L.push('LEGACY MAP', 'Prepared for: ' + (d.owner || '[your name]'), 'Updated: ' + fmtDate(today()) + (d.review ? '  |  Review by: ' + fmtDate(d.review) : ''), '');
