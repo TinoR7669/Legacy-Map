@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan and quote builder · Quadrant Labs (internal)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/pages.css">
+<style>
+/* Internal tool: form on the left, the client-ready plan on the right. Prints only the plan. */
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 64px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:16px;background:var(--bg)}
+.panel h2{font-size:18px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--mute)}
+input,select,textarea{font:15px Inter,sans-serif;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;margin:0}
+legend{font-size:13.5px;font-weight:600;color:var(--mute);padding:0 6px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink);font-size:15px}
+.ck input{width:auto;margin-top:4px}
+.warn{color:#b4471f;font-size:13.5px;min-height:1em;margin:0}
+.side{position:sticky;top:84px;display:grid;gap:14px}
+@media(max-width:980px){.side{position:static}}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.st{font-size:14px;color:var(--mute);margin:0;min-height:1.2em}
+/* the plan document */
+.doc{background:#fff;color:#0f1420;border:1px solid var(--line);border-radius:14px;padding:34px 36px;font-size:14px;line-height:1.55;box-shadow:0 16px 40px rgba(15,20,32,.08)}
+.doc .hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #0f1420;padding-bottom:14px}
+.doc .lg{display:flex;align-items:center;gap:9px;font:700 17px Sora,sans-serif}
+.doc .mk{display:grid;grid-template-columns:repeat(2,8px);gap:2px}.doc .mk i{width:8px;height:8px;border-radius:2px;background:#0f1420}.doc .mk i:last-child{background:#1d4ed8}
+.doc .hd small{display:block;color:#525c6b;font-size:12px;text-align:right}
+.doc h1{font:800 24px Sora,sans-serif;margin:18px 0 2px;letter-spacing:-.01em}
+.doc .meta{color:#525c6b;font-size:13px}
+.doc h3{font:700 12px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#1d4ed8;margin:20px 0 8px}
+.doc p{margin:4px 0}
+.doc ul{margin:4px 0;padding-left:18px}
+.doc table{width:100%;border-collapse:collapse;font-size:13.5px}
+.doc td,.doc th{padding:7px 8px 7px 0;border-bottom:1px solid #e4e7ec;text-align:left;vertical-align:top}
+.doc td.r,.doc th.r{text-align:right;white-space:nowrap}
+.doc tr.tot td{font-weight:700;border-top:2px solid #0f1420}
+.doc .sig{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px}
+.doc .sig div{border-top:1px solid #0f1420;padding-top:6px;font-size:12.5px;color:#525c6b}
+.doc .fine{font-size:11.5px;color:#525c6b;margin-top:18px}
+.doc .empty{color:#9aa3af;font-style:italic}
+@media print{
+  body{background:#fff}
+  .nav,.panel,.side>*:not(.doc),footer,.intro{display:none!important}
+  .wrap{display:block;padding:0}
+  .side{position:static}
+  .doc{border:0;box-shadow:none;padding:0;font-size:11px;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .doc h1{font-size:20px;margin-top:12px}
+  .doc h3{margin:12px 0 5px}
+  .doc td,.doc th{padding:4px 8px 4px 0}
+  .doc table{font-size:11px}
+  .doc .sig{margin-top:18px}
+  .doc .fine{margin-top:10px}
+  @page{margin:14mm}
+}
+.intro{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 0}
+.intro h1{font-size:clamp(26px,3.4vw,36px)}
+.intro p{color:var(--mute);margin:8px 0 0;max-width:80ch}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="in">
+  <a class="logo" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Quadrant Labs</a>
+  <div class="links"><a href="../pay.html">Payments</a></div>
+</div></nav>
+
+<div class="intro">
+  <p class="eyebrow">Internal tool · not linked from the site</p>
+  <h1>Plan and quote builder</h1>
+  <p>Fill this in after a free audit. It produces the one-page plan your client approves before work starts. Print it or save it as a PDF, send it for signature, then point them to the payments page for the deposit. Nothing you type is saved or sent anywhere.</p>
+</div>
+
+<div class="wrap">
+  <form class="panel" id="f" autocomplete="off">
+    <h2>Client</h2>
+    <div class="f2">
+      <label>Firm name<input id="firm" value="Summit Advisors"></label>
+      <label>Type of firm<select id="kind"><option>Wealth management</option><option>Law</option><option>Accounting</option></select></label>
+    </div>
+    <div class="f2">
+      <label>Main contact<input id="contact" value="Priya Shah, Managing Partner"></label>
+      <label>People at the firm<input id="people" type="number" min="1" value="8"></label>
+    </div>
+    <div class="f2">
+      <label>Their accounts<select id="suite"><option>Microsoft 365</option><option>Google Workspace</option></select></label>
+      <label>Person who approves drafts<input id="approver" value="Priya Shah"></label>
+    </div>
+
+    <h2>Package</h2>
+    <div class="f2">
+      <label>Package<select id="pkg"><option value="starter">Starter (1 tool)</option><option value="practice" selected>Practice (3 tools)</option><option value="full">Full firm (all 5 tools)</option></select></label>
+      <label>Founding-client discount on setup<select id="disc"><option value="0">None</option><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option></select></label>
+    </div>
+    <fieldset id="tools"><legend>Tools to set up</legend></fieldset>
+    <p class="warn" id="warn"></p>
+    <label>Biggest time savers found in the audit<textarea id="why">About 6 hours a week per advisor on meeting notes and follow-up emails; new inquiries wait up to two days for a reply.</textarea></label>
+    <div class="f2">
+      <label>Planned start date<input id="start" type="date"></label>
+      <label>Quote valid for<select id="valid"><option value="14">14 days</option><option value="30" selected>30 days</option></select></label>
+    </div>
+    <label class="ck"><input type="checkbox" id="lm"> Add Legacy Map Advisor for their clients ($79 / month after a free 60-day pilot)</label>
+  </form>
+
+  <div class="side">
+    <div class="btns">
+      <button class="btn pri" type="button" id="print">Print or save as PDF</button>
+      <button class="btn sec" type="button" id="copy">Copy cover email</button>
+    </div>
+    <p class="st" id="st"></p>
+    <article class="doc" id="doc" aria-live="polite"></article>
+  </div>
+</div>
+
+<script src="../assets/site-config.js"></script>
+<script src="../assets/site.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+/* Keep in step with the pricing on index.html */
+const PKG = {
+  starter:  { name:'Starter',   setup:1500, monthly:250, tools:1, tuning:'Staff training session' },
+  practice: { name:'Practice',  setup:3500, monthly:450, tools:3, tuning:'Training and 30 days of tuning' },
+  full:     { name:'Full firm', setup:6000, monthly:750, tools:5, tuning:'Training, 60 days of tuning and quarterly reviews' }
+};
+const TOOLS = [
+  ['intake','Client intake','New inquiries are sorted, a draft reply is written and the first meeting is booked.'],
+  ['notes','Meeting notes','Each meeting produces a summary, action items and a draft follow-up email, with client consent.'],
+  ['drafts','Document first drafts','Engagement letters and routine documents drafted for review.'],
+  ['assistant','Internal assistant','Answers staff questions about the firm’s own procedures.'],
+  ['followup','Client follow-up','Reminders for missing documents, annual reviews and deadlines.']
+];
+$('tools').insertAdjacentHTML('beforeend', TOOLS.map(([k,t,d]) =>
+  '<label class="ck"><input type="checkbox" data-tool="' + k + '"' + (['intake','notes','followup'].includes(k) ? ' checked' : '') + '> <span><b>' + t + '</b><br><span style="color:var(--mute);font-size:13.5px">' + d + '</span></span></label>').join(''));
+/* default start: next Monday */
+(() => { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); $('start').value = d.toISOString().slice(0,10); })();
+const fmt = d => d.toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+const addDays = (s, n) => { const [y,m,dd] = s.split('-').map(Number); const d = new Date(y, m-1, dd); d.setDate(d.getDate() + n); return d; };
+
+function data(){
+  const p = PKG[$('pkg').value];
+  if ($('pkg').value === 'full') document.querySelectorAll('[data-tool]').forEach(c => c.checked = true);
+  const tools = TOOLS.filter(([k]) => document.querySelector('[data-tool="' + k + '"]').checked);
+  const disc = +$('disc').value;
+  const setup = p.setup * (1 - disc/100);
+  return { p, tools, disc, setup, deposit: setup/2, firm: $('firm').value.trim(), kind: $('kind').value, contact: $('contact').value.trim(),
+    people: $('people').value, suite: $('suite').value, approver: $('approver').value.trim(), why: $('why').value.trim(),
+    start: $('start').value, valid: +$('valid').value, lm: $('lm').checked };
+}
+function render(){
+  const d = data(), today = new Date();
+  $('warn').textContent = d.tools.length !== d.p.tools ? 'The ' + d.p.name + ' package includes ' + d.p.tools + ' tool' + (d.p.tools > 1 ? 's' : '') + '; ' + d.tools.length + ' selected.' : '';
+  const s = d.start || today.toISOString().slice(0,10);
+  const show = (v, f) => v ? esc(v) : '<span class="empty">' + f + '</span>';
+  const rows = [['Setup: ' + d.p.name + ' package', money(d.p.setup)]];
+  if (d.disc) rows.push(['Founding-client discount (' + d.disc + '%)', '−' + money(d.p.setup - d.setup)]);
+  $('doc').innerHTML =
+    '<div class="hd"><div class="lg"><span class="mk"><i></i><i></i><i></i><i></i></span>Quadrant Labs</div><small>' + esc(QL.config.city || '') + '<br>' + esc(QL.config.email || '') + '<br>' + esc(QL.config.phone || '') + '</small></div>' +
+    '<h1>AI plan and quote for ' + show(d.firm, '[firm name]') + '</h1>' +
+    '<p class="meta">Prepared for ' + show(d.contact, '[contact]') + ' · ' + esc(fmt(today)) + ' · Valid until ' + esc(fmt(addDays(today.toISOString().slice(0,10), d.valid))) + '</p>' +
+    (d.why ? '<h3>What we found</h3><p>' + esc(d.why) + '</p>' : '') +
+    '<h3>What we will set up</h3>' + (d.tools.length ? '<ul>' + d.tools.map(([,t,x]) => '<li><b>' + t + ':</b> ' + x + '</li>').join('') + '</ul>' : '<p class="empty">No tools selected.</p>') +
+    '<p>' + esc(d.p.tuning) + '.</p>' +
+    '<h3>How it will work</h3><ul>' +
+      '<li>Everything is built inside ' + (d.firm ? esc(d.firm) + (/s$/i.test(d.firm) ? '’' : '’s') : 'your firm’s') + ' own <b>' + esc(d.suite) + '</b> accounts. Nothing moves to ours.</li>' +
+      '<li>We use only business AI plans whose terms say your data isn’t used for training. ' + esc(d.firm || 'Your firm') + ' pays for these subscriptions directly.</li>' +
+      '<li>Client-facing messages are drafts. <b>' + show(d.approver, '[approver]') + '</b> approves before anything is sent.</li>' +
+      '<li>We sign a confidentiality agreement before we access any system, and test with sample data first.</li></ul>' +
+    '<h3>Timeline</h3><table><tbody>' +
+      '<tr><td>Week 1</td><td>Plan approved, deposit paid, access set up</td><td class="r">' + esc(fmt(addDays(s, 0))) + '</td></tr>' +
+      '<tr><td>Weeks 2–3</td><td>Build and test with sample data</td><td class="r">' + esc(fmt(addDays(s, 7))) + '</td></tr>' +
+      '<tr><td>Week 4</td><td>Team training and handoff</td><td class="r">' + esc(fmt(addDays(s, 21))) + '</td></tr>' +
+      '<tr><td>Ongoing</td><td>Monthly check-in, fixes within two business days, hours-saved report</td><td class="r">from handoff</td></tr></tbody></table>' +
+    '<h3>Price</h3><table><tbody>' + rows.map(r => '<tr><td>' + r[0] + '</td><td class="r">' + r[1] + '</td></tr>').join('') +
+      '<tr class="tot"><td>Setup total</td><td class="r">' + money(d.setup) + '</td></tr>' +
+      '<tr><td>Deposit due on approval (50%)</td><td class="r">' + money(d.deposit) + '</td></tr>' +
+      '<tr><td>Balance due at handoff (50%)</td><td class="r">' + money(d.setup - d.deposit) + '</td></tr>' +
+      '<tr><td>Monthly support from handoff (cancel with 30 days’ notice)</td><td class="r">' + money(d.p.monthly) + ' / month</td></tr>' +
+      (d.lm ? '<tr><td>Legacy Map Advisor for your clients, after a free 60-day pilot</td><td class="r">$79 / month</td></tr>' : '') +
+    '</tbody></table>' +
+    '<p style="margin-top:10px">Pay the deposit by card or bank transfer (ACH) through the link we email you, or on our payments page. Software subscriptions are billed to your firm by the providers directly.</p>' +
+    '<div class="sig"><div>Approved for ' + show(d.firm, '[firm]') + ': name, signature, date</div><div>Quadrant Labs: name, signature, date</div></div>' +
+    '<p class="fine">Quadrant Labs does not provide legal, tax or investment advice. This plan is governed by our terms of service, including the refund policy, and our confidentiality agreement.</p>';
+  return d;
+}
+$('f').addEventListener('input', render); $('f').addEventListener('change', render);
+render();
+$('print').addEventListener('click', () => window.print());
+$('copy').addEventListener('click', async () => {
+  const d = render(), first = (d.contact.split(/[ ,]/)[0] || 'there');
+  const t = 'Subject: Your AI plan and quote from Quadrant Labs\n\nHi ' + first + ',\n\nThanks for the time on our audit call. Attached is the one-page plan we discussed for ' + (d.firm || 'your firm') + ': ' +
+    d.tools.map(x => x[1]).join(', ') + ', built inside your ' + d.suite + ' accounts.\n\nSetup is ' + money(d.setup) + (d.disc ? ' (including your ' + d.disc + '% founding-client discount)' : '') + ', with ' + money(d.deposit) + ' due on approval and the rest at handoff, then ' + money(d.p.monthly) + '/month for support.\n\n' +
+    'If it looks right, sign and send it back and I\'ll send the deposit link. We can start the week of ' + fmt(addDays(d.start || new Date().toISOString().slice(0,10), 0)) + '.\n\nHappy to answer any questions.\n\n' + 'Quadrant Labs\n' + (QL.config.phone || '') + '\n';
+  try { await navigator.clipboard.writeText(t); $('st').textContent = 'Cover email copied. Paste it into a new email and attach the PDF.'; }
+  catch { $('st').textContent = 'Copy didn’t work in this browser. Select the plan text instead.'; }
+});
+</script>
+</body>
+</html>

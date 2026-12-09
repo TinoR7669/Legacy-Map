@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security and data handling · Quadrant Labs</title>
+<meta name="description" content="How Quadrant Labs protects client information when setting up AI tools for law, wealth management and accounting firms. A short summary for compliance officers.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.box h3{font-size:17px;display:flex;gap:10px;align-items:flex-start}
+.box h3::before{content:"✓";color:var(--green);flex:none}
+.box ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:22px}
+.facts div{background:var(--soft);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-family:Sora,sans-serif;font-size:17px}
+.facts span{font-size:14px;color:var(--mute)}
+table.map{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.map th,.map td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.map th{color:var(--mute);font-weight:600;font-size:14px}
+.tw{overflow-x:auto}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media print{
+  .nav,footer,.actions,.noprint{display:none!important}
+  body{font-size:11.5px;line-height:1.45;color:#000;background:#fff}
+  .hero{padding:0 0 8px;background:none}
+  .hero h1{font-size:24px}.hero p.lead{font-size:13px}
+  section{padding-block:8px;break-inside:avoid}
+  h2.sh{font-size:16px}
+  .box{padding:10px 12px}.box ul{font-size:11px}
+  .facts div{padding:8px 10px}
+  a{color:#000;text-decoration:none}
+  @page{margin:14mm}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="in">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Quadrant Labs</a>
+  <div class="links"><a class="hide-sm" href="./#services">Services</a><a class="hide-sm" href="legacy-map/">Legacy Map</a><a href="./#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero"><div class="in">
+  <p class="eyebrow">For compliance officers and firm owners</p>
+  <h1>Security and data handling</h1>
+  <p class="lead">How Quadrant Labs protects client information when we set up AI tools at law, wealth management and accounting firms. A short summary you can print and keep with your vendor file.</p>
+  <div class="facts">
+    <div><b>Your accounts</b><span>Tools live in your Microsoft 365 or Google Workspace, not ours</span></div>
+    <div><b>No training on your data</b><span>Business AI plans only, with no-training terms</span></div>
+    <div><b>People approve</b><span>Every client-facing message is a draft until a person sends it</span></div>
+    <div><b>Handed back</b><span>All access and settings returned when we finish</span></div>
+  </div>
+</div></header>
+
+<main class="in">
+  <section>
+    <h2 class="sh">Our commitments</h2>
+    <div class="two">
+      <div class="box"><h3>Confidentiality before access</h3><ul><li>We sign a confidentiality agreement before we see any system or data.</li><li>We test every tool with made-up sample data before it touches real client information.</li></ul></div>
+      <div class="box"><h3>Data stays in your systems</h3><ul><li>Tools are built inside your own Microsoft 365 or Google Workspace tenant.</li><li>We don't copy client data to our own computers, drives or accounts.</li><li>AI outputs (summaries, drafts) are saved where your firm already keeps records.</li></ul></div>
+      <div class="box"><h3>Business AI plans only</h3><ul><li>We only use business or enterprise AI plans whose terms say customer data isn't used to train models, for example Microsoft 365 Copilot, ChatGPT Business or Enterprise, Claude for Work, or Gemini for Google Workspace.</li><li>Your firm holds the subscription, so the agreement is between you and the provider.</li></ul></div>
+      <div class="box"><h3>People stay in charge</h3><ul><li>Client-facing emails and documents are created as drafts only.</li><li>A named person at your firm reviews and sends each one.</li><li>Meeting notes run only with the client's consent to recording.</li></ul></div>
+      <div class="box"><h3>Least-privilege access</h3><ul><li>Each Quadrant Labs team member uses their own named account with two-factor authentication. No shared logins.</li><li>We ask for only the access a project needs, and you can see and revoke it at any time.</li></ul></div>
+      <div class="box"><h3>Clean handoff</h3><ul><li>At the end of a project we return all passwords, settings and admin access.</li><li>We remove our accounts and confirm in writing.</li><li>Every tool comes with a one-page guide, so nothing depends on us.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sh">Where each kind of data goes</h2>
+    <div class="tw"><table class="map">
+      <thead><tr><th>Data</th><th>Where it lives</th><th>Who can see it</th></tr></thead>
+      <tbody>
+        <tr><td>Client emails, files and records</td><td>Your Microsoft 365 or Google Workspace</td><td>Your staff, by your existing permissions</td></tr>
+        <tr><td>Text sent to the AI model</td><td>Your firm's business AI plan, under its no-training terms</td><td>Processed by the AI provider under your agreement with them</td></tr>
+        <tr><td>Meeting recordings and summaries</td><td>Your firm's storage, only with the client's consent</td><td>Your staff</td></tr>
+        <tr><td>Drafts created by AI</td><td>Draft folders in your systems until a person approves them</td><td>Your staff</td></tr>
+        <tr><td>Legacy Map entries</td><td>The client's own browser only; nothing is sent or stored</td><td>Only the client, and whoever they give their downloaded map to</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2 class="sh">If something goes wrong</h2>
+    <p class="sub">If we learn of any security problem affecting your systems or data, we tell you within one business day, explain what happened and what we're doing about it, and help you meet any notification duties you have. Because tools run in your own accounts, you can also switch any of them off yourself at any time.</p>
+  </section>
+
+  <section>
+    <h2 class="sh">Questions compliance teams ask</h2>
+    <div class="two">
+      <div class="box"><h3>Does this fit our recordkeeping duties?</h3><ul><li>Yes. Outputs are saved in the systems your firm already archives, so your existing retention and supervision processes still apply.</li></ul></div>
+      <div class="box"><h3>Does Quadrant Labs give advice?</h3><ul><li>No. We don't give legal, tax or investment advice. AI produces drafts; your licensed staff decide what's sent and relied on.</li></ul></div>
+      <div class="box"><h3>Can we review before go-live?</h3><ul><li>Yes. You approve a written plan before work starts and can review each tool, its prompts and its settings before staff use it.</li></ul></div>
+      <div class="box"><h3>What happens if we stop working with you?</h3><ul><li>The tools keep working in your accounts. We hand back all access and remove our own.</li></ul></div>
+    </div>
+  </section>
+
+  <div class="actions noprint">
+    <button class="btn pri" type="button" onclick="window.print()">Print or save as PDF</button>
+    <a class="btn sec" href="./#contact">Book a free audit</a>
+    <a class="btn sec" href="privacy.html">Privacy policy</a>
+  </div>
+  <p class="sub" style="margin-top:22px">Quadrant Labs · Salt Lake City, Utah · <a href="#" data-ql-mail="Security question"><span data-ql="email">tinoroumpos@gmail.com</span></a> · <span data-ql="phone">(801) 865-1754</span></p>
+</main>
+
+<footer><div class="in"><span>© 2026 Quadrant Labs · Salt Lake City, Utah</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="pay.html">Payments</a></span></div></footer>
+<script src="assets/site-config.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
