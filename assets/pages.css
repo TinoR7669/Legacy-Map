@@ -1,0 +1,54 @@
+/* Shared look for Quadrant Labs inner pages (payments, policies, thank-you). Matches the home page: Sora + Inter, white ground, deep blue accent. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e14);--ink:light-dark(#0f1420,#eef1f6);--mute:light-dark(#525c6b,#a3adbb);--line:light-dark(#e4e7ec,#232a36);--soft:light-dark(#f4f6fa,#121826);--blue:light-dark(#1d4ed8,#5b8cff);--blue2:light-dark(#dbe6ff,#1a2747);--green:light-dark(#0f8a5f,#34c58e);--brass:light-dark(#9a6a14,#e0b25c);--brass2:light-dark(#f5ecd9,#2e2412)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.in{max-width:1080px;margin:0 auto;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.mark{display:grid;grid-template-columns:repeat(2,10px);gap:3px}
+.mark i{width:10px;height:10px;border-radius:2px;background:var(--ink)}.mark i:last-child{background:var(--blue)}
+.links{display:flex;gap:22px;align-items:center}
+.links a{color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}.links a:hover{color:var(--ink)}
+@media(max-width:640px){.links a.hide-sm{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font:600 15px Inter,sans-serif;text-align:center}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{filter:brightness(1.08)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sec:hover{background:var(--soft)}
+.btn.gold{background:#e0b25c;color:#1a1206}.btn.gold:hover{background:#eac37a}
+.hero{padding:clamp(48px,7vw,88px) 0 32px;background:radial-gradient(800px 380px at 80% 0%,var(--blue2),transparent 70%)}
+.eyebrow{font-size:14px;font-weight:600;color:var(--blue);margin:0 0 10px}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p.lead{color:var(--mute);font-size:18px;max-width:62ch;margin:16px 0 0}
+main{padding-bottom:72px}
+section{padding-block:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:20px}
+.card p.amt{color:var(--ink);font-family:Sora,sans-serif;font-weight:800;font-size:32px;white-space:nowrap;line-height:1.1}
+.card .amt small{font:500 14px Inter,sans-serif;color:var(--mute)}
+.card p{margin:0;color:var(--mute)}
+.card .btn{margin-top:auto}
+.card.lmc{border-color:color-mix(in srgb,var(--brass) 45%,var(--line))}
+.card.lmc .btn.pri{background:var(--brass);color:light-dark(#fff,#1a1206)}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--blue2);color:var(--blue)}
+.lmc .tag{background:var(--brass2);color:var(--brass)}
+h2.sh{font-size:clamp(24px,3vw,32px)}
+.sub{color:var(--mute);margin:8px 0 0;max-width:70ch}
+.notice{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:16px 18px;color:var(--mute);font-size:15px}
+.notice b{color:var(--ink)}
+.prose{max-width:760px}
+.prose h2{font-size:24px;margin:36px 0 10px}
+.prose h3{font-size:18px;margin:22px 0 6px}
+.prose p,.prose li{color:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+.prose ul{padding-left:20px}
+.prose .updated{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding-block:28px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--mute)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px;margin:18px 0 0}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue2);color:var(--blue);font:700 14px Sora,sans-serif;display:grid;place-items:center}
