@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /Legacy-Map/tools/
+Disallow: /tools/
+Sitemap: https://tinor7669.github.io/Legacy-Map/sitemap.xml

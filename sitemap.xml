@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- If you move to your own domain, replace https://tinor7669.github.io/Legacy-Map with it here, in robots.txt and in the og:image tags. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tinor7669.github.io/Legacy-Map/</loc><priority>1.0</priority></url>
+  <url><loc>https://tinor7669.github.io/Legacy-Map/legacy-map/</loc><priority>0.9</priority></url>
+  <url><loc>https://tinor7669.github.io/Legacy-Map/legacy-map/map.html</loc><priority>0.8</priority></url>
+  <url><loc>https://tinor7669.github.io/Legacy-Map/security.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tinor7669.github.io/Legacy-Map/privacy.html</loc><priority>0.3</priority></url>
+  <url><loc>https://tinor7669.github.io/Legacy-Map/terms.html</loc><priority>0.3</priority></url>
+</urlset>
